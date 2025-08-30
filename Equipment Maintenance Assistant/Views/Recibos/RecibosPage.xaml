@@ -1,0 +1,117 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Equipment_Maintenance_Assistant.Views.RecibosPage"
+             BackgroundColor="Gray">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="15">
+
+            <!-- Cliente -->
+            <Label Text="Cliente:" TextColor="Black"/>
+            <Picker x:Name="ClientePicker" Title="Seleccionar cliente" TextColor="Black" BackgroundColor="White"/>
+
+            <!-- Número de recibo -->
+            <Entry x:Name="NumeroReciboEntry" 
+                   Placeholder="Número de Recibo" 
+                   TextColor="Black" 
+                   BackgroundColor="White"
+                   PlaceholderColor="#777"
+                   HeightRequest="40"/>
+
+            <!-- Periodo -->
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Periodo:" VerticalOptions="Center" TextColor="Black"/>
+                <Picker x:Name="MesPicker" WidthRequest="120" TextColor="Black" BackgroundColor="White"/>
+                <Picker x:Name="AnioPicker" WidthRequest="120" TextColor="Black" BackgroundColor="White"/>
+            </HorizontalStackLayout>
+
+            <!-- Fecha recibo -->
+            <Label Text="Fecha Emisión:" VerticalOptions="Center" TextColor="Black"/>
+            <DatePicker x:Name="FechaPicker" TextColor="Black" BackgroundColor="White" DateSelected="FechaPicker_DateSelected"/>
+
+            <!-- Objeto / Descripción -->
+            <Entry x:Name="ObjetoEntry" 
+                   Placeholder="Objeto / Descripción" 
+                   TextColor="Black" 
+                   BackgroundColor="White"
+                   PlaceholderColor="#777"
+                   HeightRequest="40"/>
+
+            <!-- Días de crédito -->
+            <Entry x:Name="DiasCreditoEntry" 
+                   Placeholder="Días de crédito" 
+                   Keyboard="Numeric" 
+                   TextColor="Black" 
+                   BackgroundColor="White"
+                   TextChanged="DiasCredito_TextChanged"/>
+
+            <!-- Fecha de cobro -->
+            <Label Text="Fecha de Cobro:" TextColor="Black"/>
+            <DatePicker x:Name="FechaCobroPicker" IsEnabled="False" TextColor="Black" BackgroundColor="#f5f5f5"/>
+
+            <!-- Fecha de pago -->
+            <HorizontalStackLayout VerticalOptions="Center" Spacing="10">
+                <Label Text="¿Tiene fecha de pago?" VerticalOptions="Center" TextColor="Black"/>
+                <Switch x:Name="TieneFechaPagoSwitch" Toggled="TieneFechaPagoSwitch_Toggled"/>
+                <DatePicker x:Name="FechaPagoReciboPicker" IsEnabled="False" TextColor="Black" BackgroundColor="White"/>
+            </HorizontalStackLayout>
+
+            <!-- Valores -->
+            <Entry x:Name="ValorEntry" Placeholder="Valor" Keyboard="Numeric" TextColor="Black" BackgroundColor="White" TextChanged="Valor_TextChanged"/>
+            <Entry x:Name="TotalEntry" Placeholder="Total" IsReadOnly="True" TextColor="Black" BackgroundColor="#f5f5f5"/>
+
+            <!-- Botones -->
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Guardar Recibo" BackgroundColor="#27ae60" TextColor="White" CornerRadius="5" Clicked="GuardarRecibo_Clicked"/>
+                <Button Text="Limpiar" BackgroundColor="#e74c3c" TextColor="White" CornerRadius="5" Clicked="LimpiarCampos_Clicked"/>
+            </HorizontalStackLayout>
+
+            <!-- Filtro por estado -->
+            <Picker x:Name="EstadoFiltroPicker"
+                    Title="Filtrar por estado"
+                    SelectedIndexChanged="EstadoFiltroPicker_SelectedIndexChanged"
+                    TextColor="Black"
+                    BackgroundColor="White">
+                <Picker.Items>
+                    <x:String>Todos</x:String>
+                    <x:String>Pagadas</x:String>
+                    <x:String>No Pagadas</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <!-- Lista de recibos -->
+            <CollectionView x:Name="RecibosCollectionView" Margin="0,20,0,0" SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="#ccc" StrokeShape="RoundRectangle 5" BackgroundColor="White" Margin="0,0,0,10" Padding="10">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding NumeroRecibo}" TextColor="Black" FontAttributes="Bold"/>
+                                <Label Text="{Binding ClienteNombre}" TextColor="Black"/>
+                                <Label Text="{Binding Periodo}" TextColor="Black"/>
+                                <Label Text="{Binding Objeto}" TextColor="Black"/>
+                                <Label Text="{Binding Total, StringFormat='Total: {0:C}'}" TextColor="Black"/>
+                                <Label Text="{Binding Estado}" TextColor="Black"/>
+                                <Label Text="{Binding Fecha, StringFormat='Fecha: {0:dd/MM/yyyy}'}" TextColor="Black"/>
+
+                                <!-- Botones dentro de la tarjeta -->
+                                <HorizontalStackLayout Spacing="10" HorizontalOptions="End">
+                                    <Button Text="Editar" 
+                                            FontSize="12" 
+                                            TextColor="Black"
+                                            Clicked="EditarRecibo_Clicked"
+                                            CommandParameter="{Binding .}"/>
+                                    <Button Text="Eliminar" 
+                                            FontSize="12" 
+                                            TextColor="Black"
+                                            Clicked="EliminarRecibo_Clicked"
+                                            CommandParameter="{Binding .}"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

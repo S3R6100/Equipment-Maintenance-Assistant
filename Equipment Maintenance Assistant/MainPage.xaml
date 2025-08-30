@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Equipment_Maintenance_Assistant.MainPage"
+             BackgroundColor="#F2F2F2">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Barra superior -->
+            <RowDefinition Height="*"/>
+            <!-- Contenido -->
+        </Grid.RowDefinitions>
+
+        <!-- Menú lateral -->
+        <StackLayout Grid.Column="0" Grid.RowSpan="2"
+                     BackgroundColor="#2C3E50"
+                     Padding="10"
+                     Spacing="12">
+            <Label Text="Menú"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,10" />
+
+            <!-- Botones del menú -->
+            <Button Text="Inicio" Style="{StaticResource MenuButtonStyle}" Clicked="OnMenuClicked"/>
+            <Button Text="Clientes" Style="{StaticResource MenuButtonStyle}" Clicked="OnMenuClicked"/>
+            <Button Text="Proveedores" Style="{StaticResource MenuButtonStyle}" Clicked="OnMenuClicked"/>
+            <Button Text="Proformas" Style="{StaticResource MenuButtonStyle}" Clicked="OnMenuClicked"/>
+            <Button Text="Ordenes de Trabajo" Style="{StaticResource MenuButtonStyle}" Clicked="OnMenuClicked"/>
+            <Button Text="Facturas" Style="{StaticResource MenuButtonStyle}" Clicked="OnMenuClicked"/>
+            <Button Text="Gastos" Style="{StaticResource MenuButtonStyle}" Clicked="OnMenuClicked"/>
+            <Button Text="Pagos" Style="{StaticResource MenuButtonStyle}" Clicked="OnMenuClicked"/>
+            <Button Text="Recibos" Style="{StaticResource MenuButtonStyle}" Clicked="OnMenuClicked"/>
+        </StackLayout>
+
+        <!-- Barra negra superior -->
+        <Grid Grid.Column="1" Grid.Row="0" BackgroundColor="Black" Padding="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Label x:Name="PageTitle" Text="Clientes"
+                   TextColor="White"
+                   FontSize="22"
+                   VerticalOptions="Center"
+                   FontAttributes="Bold" />
+
+            <!-- Botón + -->
+            <Button Grid.Column="1"
+                    Clicked="OnAddClicked"
+                    BackgroundColor="White"
+                    CornerRadius="20"
+                    HeightRequest="40"
+                    WidthRequest="40"
+                    Margin="5">
+                <Button.ImageSource>
+                    <FontImageSource Glyph="&#xE710;"
+                                     FontFamily="Segoe Fluent Icons"
+                                     Color="Black"/>
+                </Button.ImageSource>
+            </Button>
+
+            <!-- Botón engranaje -->
+            <Button Grid.Column="2"
+                    BackgroundColor="White"
+                    CornerRadius="20"
+                    HeightRequest="40"
+                    WidthRequest="40"
+                    Margin="5">
+                <Button.ImageSource>
+                    <FontImageSource Glyph="&#xE713;"
+                                     FontFamily="Segoe Fluent Icons"
+                                     Color="Black"/>
+                </Button.ImageSource>
+            </Button>
+        </Grid>
+
+        <!-- Contenido dinámico -->
+        <ContentView x:Name="MainContent" Grid.Column="1" Grid.Row="1" Padding="20"/>
+    </Grid>
+</ContentPage>

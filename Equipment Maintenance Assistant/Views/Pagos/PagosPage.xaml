@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Equipment_Maintenance_Assistant.Views.PagosPage"
+    BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12" Spacing="10">
+
+            <Label Text="Número de Factura" FontAttributes="Bold" />
+            <Entry x:Name="NumeroFacturaEntry" Placeholder="Ingrese número de factura" TextColor="Black" />
+
+            <HorizontalStackLayout VerticalOptions="Center" Spacing="8">
+                <Label Text="Relacionado con Orden" VerticalOptions="Center" />
+                <CheckBox x:Name="RelacionadoCheckBox" CheckedChanged="RelacionadoCheckBox_CheckedChanged" />
+                <Label Text="(al marcar, selecciona la orden abajo)" VerticalOptions="Center" FontSize="12"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Orden de Trabajo" />
+            <Picker x:Name="OrdenesPicker" IsEnabled="False" Title="Seleccione orden" />
+
+            <Label Text="Valor del Pago" />
+            <Entry x:Name="ValorPagoEntry" Placeholder="0.00" Keyboard="Numeric" TextColor="Black" />
+
+            <Label Text="Tipo" />
+            <Picker x:Name="TipoPicker" Title="Seleccione tipo" SelectedIndexChanged="TipoPicker_SelectedIndexChanged">
+                <Picker.Items>
+                    <x:String>Transferencia</x:String>
+                    <x:String>Cheque</x:String>
+                    <x:String>Retención</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label x:Name="NumeroTipoLabel" Text="Número (según tipo)" />
+            <Entry x:Name="NumeroTipoEntry" Placeholder="Número de transferencia/cheque/retención" TextColor="Black" />
+
+            <Label Text="Periodo" />
+            <Entry x:Name="PeriodoEntry" Placeholder="MM/yyyy" TextColor="Black" />
+
+            <Label Text="Cliente" />
+            <Entry x:Name="ClienteEntry" Placeholder="Nombre del cliente" TextColor="Black" />
+
+            <Label Text="Objeto" />
+            <Entry x:Name="ObjetoEntry" Placeholder="Descripción / Objeto" TextColor="Black" />
+
+            <Label Text="Fecha de Pago" />
+            <DatePicker x:Name="FechaPagoPicker" />
+
+            <HorizontalStackLayout Spacing="10" Padding="0,8,0,0">
+                <Button Text="Guardar Pago" Clicked="GuardarPago_Clicked" />
+                <Button Text="Limpiar" Clicked="Limpiar_Clicked" />
+            </HorizontalStackLayout>
+
+            <Label Text="Pagos Registrados" FontAttributes="Bold" Margin="0,12,0,0" />
+            <CollectionView x:Name="PagosCollectionView" Margin="0,6,0,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <StackLayout Padding="8" BackgroundColor="LightGray" Margin="0,0,0,6">
+                            <Label Text="{Binding NumeroFactura}" FontAttributes="Bold" />
+                            <Label Text="{Binding Tipo}" />
+                            <Label Text="{Binding ValorPago, StringFormat='Valor: {0:C}'}" />
+                            <Label Text="{Binding FechaPago, StringFormat='Fecha: {0:dd/MM/yyyy}'}" />
+                        </StackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

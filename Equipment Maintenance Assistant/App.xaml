@@ -1,0 +1,64 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Equipment_Maintenance_Assistant"
+             x:Class="Equipment_Maintenance_Assistant.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Texto por defecto en negro -->
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="Black"/>
+            </Style>
+            
+            <Style TargetType="Editor">
+                <Setter Property="TextColor" Value="Black"/>
+                <Setter Property="PlaceholderColor" Value="#555555"/>
+            </Style>
+            <Style TargetType="Picker">
+                <!-- BORRAR ESTA WEA DE STYLE AAAAAAAAAAAAAAAAAAAAAAAAAAAAHGGGGGGGGG -->
+                <Setter Property="TextColor" Value="Black"/>
+                <Setter Property="TitleColor" Value="#555555"/>
+                <Setter Property="FontSize" Value="16"/>
+            </Style>
+            <Style TargetType="SearchBar">
+                <Setter Property="TextColor" Value="Black"/>
+                <Setter Property="PlaceholderColor" Value="#555555"/>
+            </Style>
+            <Style TargetType="Button">
+                <Setter Property="TextColor" Value="Black"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="BorderColor" Value="#555555"/>
+                <Setter Property="BorderWidth" Value="1"/>
+            </Style>
+            <Style TargetType="Border">
+                <Setter Property="Stroke" Value="#555555"/>
+            </Style>
+            <Style TargetType="BoxView">
+                <Setter Property="Color" Value="#555555"/>
+            </Style>
+
+            <!-- Tu estilo de menú se mantiene -->
+            <Style x:Key="MenuButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#34495E"/>
+                <Setter Property="TextColor" Value="White"/>
+                <Setter Property="CornerRadius" Value="5"/>
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="HeightRequest" Value="40"/>
+                <Setter Property="HorizontalOptions" Value="Fill"/>
+            </Style>
+
+            <Style TargetType="Entry">
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="TextColor" Value="Black"/>
+                <Setter Property="PlaceholderColor" Value="#777"/>
+                <Setter Property="HeightRequest" Value="40"/>
+                <Setter Property="Margin" Value="0,5"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

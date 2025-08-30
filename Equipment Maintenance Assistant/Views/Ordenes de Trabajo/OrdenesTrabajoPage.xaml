@@ -1,0 +1,86 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Equipment_Maintenance_Assistant.Views.OrdenesTrabajoPage"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+
+            <!-- Número de Orden -->
+            <Frame BackgroundColor="White" BorderColor="#555555" Padding="5" HasShadow="False" CornerRadius="5">
+                <Entry x:Name="NumeroOrdenEntry" Placeholder="Número de Orden (sin OT)" TextColor="Black" BackgroundColor="White"/>
+            </Frame>
+
+            <!-- Cliente -->
+            <HorizontalStackLayout>
+                <Label Text="Cliente:" VerticalOptions="Center" TextColor="Black"/>
+                <Frame BackgroundColor="White" BorderColor="#555555" Padding="0" HasShadow="False" CornerRadius="5" HorizontalOptions="FillAndExpand">
+                    <Picker x:Name="ClientePicker" TextColor="Black" BackgroundColor="White"/>
+                </Frame>
+                <Button Text="Agregar Cliente" Clicked="AgregarCliente_Clicked" TextColor="Black"/>
+            </HorizontalStackLayout>
+
+            <!-- Objeto -->
+            <Frame BackgroundColor="White" BorderColor="#555555" Padding="5" HasShadow="False" CornerRadius="5">
+                <Entry x:Name="ObjetoEntry" Placeholder="Objeto / Descripción" TextColor="Black" BackgroundColor="White"/>
+            </Frame>
+
+            <!-- Valores -->
+            <Frame BackgroundColor="White" BorderColor="#555555" Padding="5" HasShadow="False" CornerRadius="5">
+                <Entry x:Name="ValorSinIVAEntry" Placeholder="Valor sin IVA" Keyboard="Numeric" TextColor="Black" BackgroundColor="White"/>
+            </Frame>
+            <Frame BackgroundColor="White" BorderColor="#555555" Padding="5" HasShadow="False" CornerRadius="5">
+                <Entry x:Name="ValorConIVAEntry" Placeholder="Valor con IVA" Keyboard="Numeric" TextColor="Black" BackgroundColor="White"/>
+            </Frame>
+
+            <!-- Fechas -->
+            <Label Text="Fecha de Inicio:" TextColor="Black"/>
+            <Frame BackgroundColor="White" BorderColor="#555555" Padding="5" HasShadow="False" CornerRadius="5">
+                <DatePicker x:Name="FechaInicioPicker" BackgroundColor="White" TextColor="Black"/>
+            </Frame>
+
+            <Label Text="Fecha Estimada de Fin:" TextColor="Black"/>
+            <Frame BackgroundColor="White" BorderColor="#555555" Padding="5" HasShadow="False" CornerRadius="5">
+                <DatePicker x:Name="FechaEstimadaFinPicker" BackgroundColor="White" TextColor="Black"/>
+            </Frame>
+
+            <Label Text="Fecha de Fin:" TextColor="Black"/>
+            <Frame BackgroundColor="White" BorderColor="#555555" Padding="5" HasShadow="False" CornerRadius="5">
+                <DatePicker x:Name="FechaFinPicker" BackgroundColor="White" TextColor="Black"/>
+            </Frame>
+
+            <!-- Botones principales -->
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Guardar" Clicked="GuardarButton_Clicked" TextColor="Black"/>
+                <Button Text="Actualizar" Clicked="ActualizarButton_Clicked" TextColor="Black"/>
+                <Button Text="Eliminar" Clicked="EliminarButton_Clicked" TextColor="Black"/>
+            </HorizontalStackLayout>
+
+            <!-- Listado de Órdenes -->
+            <CollectionView x:Name="OrdenesCollectionView" Margin="0,20,0,0" SelectionMode="Single" SelectionChanged="OrdenesCollectionView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="White" CornerRadius="8" Padding="10" Margin="0,0,0,10" HasShadow="True" BorderColor="#555555">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding NumeroOrden}" FontAttributes="Bold" FontSize="14" TextColor="Black"/>
+                                <Label Text="{Binding ClienteNombre}" FontSize="12" TextColor="Black"/>
+                                <Label Text="{Binding Objeto}" FontSize="12" TextColor="Black"/>
+                                <Label Text="{Binding Situacion, StringFormat='Situación: {0}'}" FontSize="12" TextColor="Black"/>
+                                <Label Text="{Binding GastoAcumuladoNeto, StringFormat='Gasto Neto: ${0:N2}'}" FontSize="12" TextColor="Black"/>
+                                <Label Text="{Binding Alerta, StringFormat='Alerta: {0}'}" FontSize="12" TextColor="Black"/>
+
+                                <!-- Botones dentro de la tarjeta -->
+                                <HorizontalStackLayout Spacing="10" HorizontalOptions="End">
+                                    <Button Text="Editar" Clicked="EditarOrden_Clicked" CommandParameter="{Binding .}" FontSize="12" TextColor="Black"/>
+                                    <Button Text="Eliminar" Clicked="EliminarOrden_Clicked" CommandParameter="{Binding .}" FontSize="12" TextColor="Black"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentView>

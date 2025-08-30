@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Equipment_Maintenance_Assistant.Views.InicioPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Mes y Año -->
+            <Label x:Name="lblMes" FontSize="30" HorizontalOptions="Center"/>
+            <Label x:Name="lblAnio" FontSize="18" HorizontalOptions="Center"/>
+
+            <!-- Círculo Progreso -->
+            <GraphicsView
+                x:Name="progressCircle"
+                HeightRequest="200"
+                WidthRequest="200"
+                HorizontalOptions="Center">
+                <GraphicsView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMetaTapped"/>
+                </GraphicsView.GestureRecognizers>
+            </GraphicsView>
+
+            <!-- Meta del Mes -->
+            <Label x:Name="lblMeta" FontSize="18" HorizontalOptions="Center" TextColor="Black"/>
+            <!-- Valor Producido -->
+            <Label x:Name="lblProducido" FontSize="18" HorizontalOptions="Center" TextColor="Black"/>
+            <!-- Valor Facturado Neto -->
+            <Label x:Name="lblFacturado" FontSize="18" HorizontalOptions="Center" TextColor="Black"/>
+            <!-- Valor de Recibos -->
+            <Label x:Name="lblRecibos" FontSize="18" HorizontalOptions="Center" TextColor="Black"/>
+            <!-- Valor Total Generado -->
+            <Label x:Name="lblTotalGenerado" FontSize="18" HorizontalOptions="Center" TextColor="Black"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

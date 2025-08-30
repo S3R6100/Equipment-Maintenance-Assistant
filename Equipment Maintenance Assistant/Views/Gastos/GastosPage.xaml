@@ -1,0 +1,43 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Equipment_Maintenance_Assistant.Views.GastosPage"
+             BackgroundColor="White">
+
+    <VerticalStackLayout Padding="10" Spacing="10">
+
+        <DatePicker x:Name="FechaGastoPicker" />
+
+        <HorizontalStackLayout>
+            <Label Text="Orden de Trabajo:" VerticalOptions="Center" />
+            <Picker x:Name="OrdenesPicker" HorizontalOptions="FillAndExpand" TextColor="Black" Title="Seleccione una orden"/>
+        </HorizontalStackLayout>
+
+        <Entry x:Name="NumeroFacturaEntry" Placeholder="Número de Factura" TextColor="Black" />
+        <Entry x:Name="ProveedorEntry" Placeholder="Proveedor" TextColor="Black" />
+        <Entry x:Name="RUCFacturaEntry" Placeholder="RUC de la Factura" TextColor="Black" />
+        <Entry x:Name="MaterialEntry" Placeholder="Material / Descripción" TextColor="Black" />
+        <Entry x:Name="GastoSinIVAEntry" Placeholder="Gasto sin IVA" Keyboard="Numeric" TextColor="Black" />
+        <Entry x:Name="GastoConIVAEntry" Placeholder="Gasto con IVA" Keyboard="Numeric" TextColor="Black" />
+
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Guardar Gasto" Clicked="GuardarGasto_Clicked" />
+            <Button Text="Limpiar" Clicked="LimpiarCampos_Clicked" />
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="GastosCollectionView" Margin="0,20,0,0" SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Padding="5" BackgroundColor="LightGray" Margin="0,0,0,5">
+                        <Label Text="{Binding NumeroFactura}" TextColor="Black" FontAttributes="Bold" />
+                        <Label Text="{Binding Proveedor}" TextColor="Black" />
+                        <Label Text="{Binding Material}" TextColor="Black" />
+                        <Label Text="{Binding GastoSinIVA, StringFormat='Gasto sin IVA: {0:C}'}" TextColor="Black" />
+                        <Label Text="{Binding GastoConIVA, StringFormat='Gasto con IVA: {0:C}'}" TextColor="Black" />
+                        <Label Text="{Binding FechaGasto, StringFormat='Fecha: {0:dd/MM/yyyy}'}" TextColor="Black" />
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentView>

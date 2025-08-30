@@ -1,0 +1,96 @@
+<!-- ProformasPage.xaml -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Equipment_Maintenance_Assistant.Views.ProformasPage"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+
+            <Entry x:Name="NumeroProformaEntry" Placeholder="Número de Proforma (sin PR)" TextColor="Black" />
+
+            <HorizontalStackLayout>
+                <Label Text="Cliente:" VerticalOptions="Center" />
+                <Picker x:Name="ClientesPicker" HorizontalOptions="FillAndExpand" TextColor="Black" />
+                <Button Text="Agregar Cliente" Clicked="AgregarCliente_Clicked" />
+            </HorizontalStackLayout>
+
+            <Entry x:Name="ObjetoEntry" Placeholder="Objeto / Descripción" TextColor="Black" />
+
+            <!-- Valor sin IVA + Porcentaje de IVA en una sola fila -->
+            <HorizontalStackLayout Spacing="5">
+                <Entry x:Name="ValorSinIVAEntry"
+                       Placeholder="Valor sin IVA"
+                       Keyboard="Numeric"
+                       TextColor="Black"
+                       HorizontalOptions="FillAndExpand"
+                       WidthRequest="150"
+                       TextChanged="OnValorOrIVAChanged" />
+
+                <Entry x:Name="PorcentajeIVAEntry"
+                       Placeholder="% IVA"
+                       Keyboard="Numeric"
+                       TextColor="Black"
+                       WidthRequest="100"
+                       TextChanged="OnValorOrIVAChanged" />
+            </HorizontalStackLayout>
+
+            <Entry x:Name="ValorConIVAEntry"
+                   Placeholder="Valor con IVA"
+                   Keyboard="Numeric"
+                   TextColor="Black"
+                   IsReadOnly="True" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Guardar" Clicked="GuardarButton_Clicked" />
+                <Button Text="Actualizar" Clicked="ActualizarButton_Clicked" />
+                <Button Text="Eliminar" Clicked="EliminarButton_Clicked" />
+            </HorizontalStackLayout>
+
+            <ListView x:Name="ProformasListView"
+                      Margin="0,20,0,0"
+                      HasUnevenRows="True"
+                      ItemSelected="ProformasListView_ItemSelected">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <!-- Fondo blanco explícito en la tarjeta -->
+                            <Frame CornerRadius="10"
+                                   Padding="10"
+                                   Margin="0,6"
+                                   BorderColor="#ccc"
+                                   BackgroundColor="White"
+                                   HasShadow="True">
+                                <StackLayout Spacing="6">
+                                    <Label Text="{Binding NumeroProforma}"
+                                           FontAttributes="Bold"
+                                           FontSize="16"
+                                           TextColor="Black" />
+
+                                    <!-- Nombre del cliente (asegúrate de poblar NombreCliente en C#) -->
+                                    <Label Text="{Binding NombreCliente}"
+                                           FontSize="14"
+                                           TextColor="#555" />
+
+                                    <Label Text="{Binding Objeto}"
+                                           FontSize="14"
+                                           TextColor="#333" />
+
+                                    <HorizontalStackLayout Spacing="20">
+                                        <!-- Forzar símbolo $ en el formato -->
+                                        <Label Text="{Binding ValorSinIVA, StringFormat='Valor sin IVA: ${0:N2}'}"
+                                               FontSize="14"
+                                               TextColor="#007700" />
+                                        <Label Text="{Binding ValorConIVA, StringFormat='Valor con IVA: ${0:N2}'}"
+                                               FontSize="14"
+                                               TextColor="#770000" />
+                                    </HorizontalStackLayout>
+                                </StackLayout>
+                            </Frame>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>
